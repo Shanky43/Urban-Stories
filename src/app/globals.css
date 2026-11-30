@@ -776,3 +776,76 @@
 .site-footer .footer-brand-logo{display:inline-flex;align-items:center;padding:6px 0;background:transparent;border-radius:0;text-decoration:none}
 .site-footer .footer-brand-wordmark{display:inline-block;color:#fff;font-size:27px;font-weight:800;letter-spacing:-1.2px;line-height:1.1}
 .site-footer .footer-brand-wordmark span{color:#397cf0}
+
+/* Article engagement and saved reading list */
+.article-engagement {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid #e5e9f0;
+  border-bottom: 1px solid #e5e9f0;
+}
+.article-engagement-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.article-engagement-actions button,
+.article-engagement-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 38px;
+  padding: .5rem .8rem;
+  border: 1px solid #e1e6ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #14243b;
+  font: inherit;
+  font-size: .88rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.article-engagement-actions button:hover,
+.article-engagement-actions a:hover,
+.article-engagement-actions button[aria-pressed="true"] {
+  border-color: #397cf0;
+  background: #f1f6ff;
+  color: #245fc4;
+}
+.article-engagement-actions button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+.article-engagement-actions strong { font-size: .8rem; }
+.article-engagement-notice { margin: .65rem 0 0; color: #536174; font-size: .85rem; }
+.saved-articles-page { padding-top: 3rem; padding-bottom: 5rem; }
+.saved-articles-page > h1 { margin: .35rem 0 .5rem; color: #14243b; }
+.saved-articles-empty { margin-top: 2rem; padding: 2.5rem 1.5rem; border: 1px dashed #cbd5e1; border-radius: 16px; text-align: center; }
+.saved-articles-empty h2 { color: #14243b; }
+.saved-articles-empty a { display: inline-flex; margin-top: .75rem; padding: .7rem 1.1rem; border-radius: 999px; background: #397cf0; color: #fff; text-decoration: none; }
+@media (max-width: 640px) {
+  .article-engagement-actions { gap: .5rem; }
+  .article-engagement-actions button, .article-engagement-actions a { padding: .45rem .65rem; font-size: .8rem; }
+}
+.article-comments { margin: 3rem 0; padding-top: 2rem; border-top: 1px solid #e5e9f0; }
+.article-comments-heading, .article-comment-meta, .article-comment-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.article-comments-heading h2 { margin: 0; color: #14243b; }
+.article-comments-heading span, .article-comment-meta time, .article-comment-form-footer small { color: #64748b; font-size: .85rem; }
+.article-comment-form { display: grid; gap: .65rem; margin: 1.25rem 0 2rem; }
+.article-comment-form label { color: #14243b; font-weight: 600; }
+.article-comment-form textarea { width: 100%; padding: .9rem 1rem; border: 1px solid #d9e0ea; border-radius: 12px; color: #14243b; font: inherit; resize: vertical; }
+.article-comment-form textarea:focus { outline: 2px solid #397cf0; outline-offset: 1px; }
+.article-comment-form-footer button { padding: .65rem 1.1rem; border: 0; border-radius: 999px; background: #397cf0; color: #fff; font: inherit; cursor: pointer; }
+.article-comment-form-footer button:disabled { opacity: .55; cursor: not-allowed; }
+.article-comment-list { display: grid; gap: 1.2rem; }
+.article-comment { display: flex; align-items: flex-start; gap: .85rem; padding-bottom: 1.2rem; border-bottom: 1px solid #edf0f5; }
+.article-comment > img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.article-comment-content { flex: 1; min-width: 0; }
+.article-comment-meta strong { color: #14243b; }
+.article-comment-content p { margin: .45rem 0; color: #344256; white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-comment-delete { padding: 0; border: 0; background: transparent; color: #b42318; font: inherit; font-size: .8rem; cursor: pointer; }
+.article-comments-error { color: #b42318; }
+.article-comments-empty { color: #64748b; }
