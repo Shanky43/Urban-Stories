@@ -1046,3 +1046,34 @@ html[data-theme="dark"] .article-newsletter-art-dark { display: block; }
 .brand-logo-picture .brand-logo-dark { display: none; }
 html[data-theme="dark"] .brand-logo-picture .brand-logo-light { display: none; }
 html[data-theme="dark"] .brand-logo-picture .brand-logo-dark { display: block; }
+
+/* Medium-inspired response and threaded discussion UI. */
+.article-comments { max-width: 760px; margin: 48px auto; }
+.article-comments > h2 { font-size: 24px; font-weight: 700; margin: 0 0 28px; }
+.article-comment-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; }
+.article-comment-form textarea, .article-comment-reply-form textarea { width: 100%; resize: vertical; border: 1px solid var(--us-border, #e1e4e8); border-radius: 5px; background: var(--us-soft, #f6f7f8); color: var(--us-text, #202124); padding: 13px 14px; font: inherit; outline: none; }
+.article-comment-form textarea:focus, .article-comment-reply-form textarea:focus { border-color: var(--us-accent, #397cf0); }
+.article-comment-form > button, .article-comment-reply-form button[type="submit"] { align-self: flex-end; border: 0; border-radius: 22px; background: var(--us-text, #202124); color: var(--us-bg, #fff); padding: 9px 19px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.article-comment-form > button:disabled, .article-comment-reply-form button:disabled { opacity: .45; cursor: not-allowed; }
+.article-comment-list { border-top: 1px solid var(--us-border, #e1e4e8); }
+.article-comment-card { padding: 24px 0 22px; border-bottom: 1px solid var(--us-border, #e1e4e8); }
+.article-comment-author { display: flex; align-items: center; gap: 11px; }
+.article-comment-author img, .article-comment-avatar { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; object-fit: cover; }
+.article-comment-avatar { display: grid; place-items: center; background: var(--us-soft, #eceff2); color: var(--us-text, #202124); font-weight: 600; }
+.article-comment-author strong { display: block; font-size: 14px; font-weight: 600; }
+.article-comment-author time { display: block; color: var(--us-muted, #777); font-size: 12px; margin-top: 2px; }
+.article-comment-body { margin: 15px 0 13px; font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-comment-actions { display: flex; align-items: center; gap: 22px; }
+.article-comment-actions button { display: inline-flex; align-items: center; gap: 7px; padding: 2px 0; border: 0; background: transparent; color: var(--us-muted, #777); font-size: 13px; cursor: pointer; }
+.article-comment-actions button:hover, .article-comment-actions button.is-liked { color: var(--us-accent, #397cf0); }
+.article-comment-actions svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.article-comment-reply-form { margin: 16px 0 8px 48px; display: grid; gap: 9px; }
+.article-comment-reply-form > div { display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+.article-comment-reply-form .article-comment-cancel { background: transparent; color: var(--us-muted, #777); padding: 7px; }
+.article-comment-reply-form > p, .article-comments-error { color: #c43b3b; font-size: 13px; }
+.article-comment-replies { margin: 19px 0 0 48px; padding-left: 18px; border-left: 2px solid var(--us-border, #e1e4e8); }
+.article-comment-reply { padding: 4px 0 16px; }
+.article-comment-reply + .article-comment-reply { padding-top: 15px; border-top: 1px solid var(--us-border, #e1e4e8); }
+.article-comment-reply .article-comment-author img, .article-comment-reply .article-comment-avatar { width: 30px; height: 30px; flex-basis: 30px; }
+.article-comment-reply .article-comment-body { margin: 10px 0; font-size: 14px; }
+@media (max-width: 640px) { .article-comment-replies, .article-comment-reply-form { margin-left: 18px; } .article-comment-replies { padding-left: 12px; } }
