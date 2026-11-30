@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
     if (!id) return NextResponse.json({ error: "articleId required" }, { status: 400 });
     const { userId } = await auth();
     const client = getWriteClient();
-    const comments = await client.fetch(`*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc)[0...300]{_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likesCount:count(likedBy),isLiked:defined($userId) && $userId in likedBy}`, { id, userId: userId || null });
+    const comments = await client.fetch(`*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likesCount:count(likedBy),isLiked:defined($userId) && $userId in likedBy}`, { id, userId: userId || null });
     return NextResponse.json({ comments });
   } catch (error) { return apiError(error); }
 }
