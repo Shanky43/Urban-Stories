@@ -1003,3 +1003,32 @@ html[data-theme="dark"] .cms-article-card .cms-card-meta {
 html[data-theme="dark"] .cms-article-card .cms-category-label {
   color: #8bb7ff !important;
 }
+
+/* Keep CMS article cards readable when the site is in dark mode. */
+html[data-theme="dark"] .cms-article-card {
+  background: #111c2e !important;
+  color: #e8eef8 !important;
+  border-color: #29384e !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body {
+  background: #111c2e !important;
+  color: #e8eef8 !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body h3,
+html[data-theme="dark"] .cms-article-card .cms-card-body h3 a {
+  color: #f1f5fb !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body p {
+  color: #b7c4d8 !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body .cms-category-label {
+  color: #8db6ff !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-meta,
+html[data-theme="dark"] .cms-article-card .cms-card-meta a,
+html[data-theme="dark"] .cms-article-card .cms-card-meta span {
+  color: #a7b4c8 !important;
+}
+html[data-theme="dark"] .cms-article-card a:hover {
+  color: #8db6ff !important;
+}
