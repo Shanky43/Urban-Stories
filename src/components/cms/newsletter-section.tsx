@@ -41,19 +41,16 @@ export function NewsletterSection({ content, articleSlug }: { content?: Newslett
 
   return (
     <>
-      <section className="article-newsletter" aria-labelledby="article-newsletter-title">
-        <div className="article-newsletter-copy">
-          <p className="article-newsletter-eyebrow">URBAN STORIES · THE WEEKLY EDIT</p>
-          <h2 id="article-newsletter-title">{content?.heading || "Subscribe to the Urban Stories Newsletter"}</h2>
-          <p>{content?.description || "Get the best stories, new perspectives, and curated reads delivered to your inbox."}</p>
-          <button type="button" className="article-newsletter-cta" onClick={() => { setOpen(true); setMessage(""); }}>
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg> {content?.submitLabel || "Subscribe Now"}
-          </button>
-        </div>
-        <div className="article-newsletter-art" aria-hidden="true">
-          <Image className="article-newsletter-art-light" src={"/images/newsletter-light.png"} width={1774} height={887} unoptimized alt="" />
-          <Image className="article-newsletter-art-dark" src={"/images/newsletter-dark.png"} width={1774} height={887} unoptimized alt="" />
-        </div>
+      <section className="article-newsletter" aria-label="Subscribe to the Urban Stories Newsletter">
+        <button
+          type="button"
+          className="article-newsletter-image-trigger"
+          onClick={() => { setOpen(true); setMessage(""); }}
+          aria-label="Open the Urban Stories newsletter subscription form"
+        >
+          <Image className="article-newsletter-art-light" src="/images/newsletter-light.png" width={1774} height={887} unoptimized alt="Subscribe to the Urban Stories Newsletter. Get the best stories, new perspectives, and curated reads delivered to your inbox." />
+          <Image className="article-newsletter-art-dark" src="/images/newsletter-dark.png" width={1774} height={887} unoptimized alt="Subscribe to the Urban Stories Newsletter. Get the best stories, new perspectives, and curated reads delivered to your inbox." />
+        </button>
       </section>
 
       {open && (

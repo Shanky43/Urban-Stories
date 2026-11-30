@@ -1077,3 +1077,40 @@ html[data-theme="dark"] .brand-logo-picture .brand-logo-dark { display: block; }
 .article-comment-reply .article-comment-author img, .article-comment-reply .article-comment-avatar { width: 30px; height: 30px; flex-basis: 30px; }
 .article-comment-reply .article-comment-body { margin: 10px 0; font-size: 14px; }
 @media (max-width: 640px) { .article-comment-replies, .article-comment-reply-form { margin-left: 18px; } .article-comment-replies { padding-left: 12px; } }
+
+/* Full-width, exact newsletter artwork. The image itself opens the signup dialog. */
+.article-newsletter {
+  width: 100%;
+  max-width: 1260px;
+  margin: 48px auto 60px;
+  padding: 0;
+}
+.article-newsletter-image-trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+.article-newsletter-image-trigger:focus-visible {
+  outline: 3px solid var(--us-accent, #397cf0);
+  outline-offset: 5px;
+}
+.article-newsletter-image-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+.article-newsletter-art-dark { display: none !important; }
+html[data-theme="dark"] .article-newsletter-art-light { display: none !important; }
+html[data-theme="dark"] .article-newsletter-art-dark { display: block !important; }
+@media (max-width: 700px) {
+  .article-newsletter { margin: 32px auto 42px; }
+}
