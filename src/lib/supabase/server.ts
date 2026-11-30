@@ -24,7 +24,7 @@ export async function createClerkSupabaseClient() {
   }
 
   return createClient(url, key, {
-    accessToken: async () => (await getToken()) ?? null,
+    accessToken: async () => (await getToken({ template: 'supabase' })) ?? null,
     auth: {
       autoRefreshToken: false,
       persistSession: false,

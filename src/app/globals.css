@@ -892,3 +892,51 @@ html[data-theme="dark"] :is(button:not(.article-action):not(.theme-toggle),input
 html[data-theme="dark"] :is(input,textarea,select)::placeholder{color:var(--us-muted);opacity:1;}
 html[data-theme="dark"] :is(a:not(.brand-logo),.nav-links a){color:inherit;}
 html[data-theme="dark"] :is(hr,.divider,.border,.border-bottom,.border-top){border-color:var(--us-border);}
+
+
+/* Clear six-action article toolbar: three actions at each end of the content rail. */
+.article-engagement{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;margin:28px 0 34px;padding:15px 12px;border-top:1px solid var(--us-border,#e2e8f0);border-bottom:1px solid var(--us-border,#e2e8f0)}
+.article-engagement-side{display:flex;align-items:center;min-width:0}
+.article-engagement-side-right{margin-left:auto}
+.article-engagement-group{display:flex;align-items:center;gap:clamp(18px,3.2vw,38px)}
+.article-action{min-width:40px;height:42px;padding:0 4px}
+.article-action-divider{display:none}
+.brand-logo-picture{display:inline-flex;align-items:center;line-height:0}
+.brand-logo-dark{display:none!important}
+html[data-theme="dark"] .brand-logo-light{display:none!important}
+html[data-theme="dark"] .brand-logo-dark{display:block!important}
+@media(max-width:700px){.article-engagement{gap:12px;padding:13px 2px}.article-engagement-group{gap:clamp(12px,4vw,24px)}.article-action{min-width:34px;height:38px;padding:0 2px}.article-action svg{width:21px;height:21px}}
+
+/* Dark mode surfaces and text contrast across editorial, contributor and form pages. */
+html[data-theme="dark"] body{background:#0b1220!important;color:#e8eef8!important}
+html[data-theme="dark"] :is(main,.blog-main,.blog-content,.cms-detail-page,.cms-detail,.cms-detail-content,.saved-articles-page,.article-comments,.article-comment-list,.contributor-editor-page,.dashboard-page){background-color:#0b1220;color:#e8eef8}
+html[data-theme="dark"] :is(.blog-nav,.nav-links,.mobile-nav,.site-header,.site-footer,.cms-author-box,.article-comment,.article-comment-card,.saved-articles-card,.blog-card,.article-card,.category-card,.author-card,.community-card,.dashboard-card,.admin-card,.contributor-card,.newsletter-card,.search-result,.search-panel,.form-card,.editor-panel,.contributor-dashboard-card){background-color:#111c2e;color:#e8eef8;border-color:#29384e}
+html[data-theme="dark"] :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,blockquote,figcaption,.nav-links a,.nav-links button,.cms-byline,.cms-detail-body,.cms-detail-body p,.cms-detail-body li,.article-comments h2,.article-comments p,.article-comment p,.saved-articles-page h1,.saved-articles-page p,.contributor-cta-copy h2,.contributor-cta-copy p){color:#e8eef8}
+html[data-theme="dark"] :is(.cms-category-label,.cms-breadcrumb,.cms-detail-page time,.article-meta,.muted,.text-muted,.article-engagement-auth-note,.article-comments-empty){color:#a7b4c8}
+html[data-theme="dark"] :is(input,textarea,select,.form-control){background:#0b1220!important;color:#e8eef8!important;border-color:#394b64!important}
+html[data-theme="dark"] :is(input,textarea,select)::placeholder{color:#a7b4c8!important;opacity:1}
+html[data-theme="dark"] .contributor-cta{background-color:#111c2e!important}
+html[data-theme="dark"] .contributor-cta::before{background:linear-gradient(90deg,rgba(11,18,32,.94),rgba(11,18,32,.72))!important}
+html[data-theme="dark"] .contributor-cta-copy p{color:#cbd5e1!important}
+html[data-theme="dark"] .site-footer{background:#08101e!important}
+html[data-theme="dark"] .site-footer :is(h2,h3,p,label,span,a){color:#e8eef8}
+html[data-theme="dark"] .site-footer input{background:#1a2940!important;color:#e8eef8!important}
+html[data-theme="dark"] .article-action{color:#c3d0e3}
+html[data-theme="dark"] .article-action:hover,html[data-theme="dark"] .article-action:focus-visible{background:#1a2940;color:#8db6ff;border-color:#394b64}
+html[data-theme="dark"] .article-action.is-active{color:#8db6ff;background:rgba(57,124,240,.16)}
+html[data-theme="dark"] .theme-toggle{color:#e8eef8;border-color:#394b64}
+html[data-theme="dark"] .theme-toggle:hover{background:#1a2940}
+html[data-theme="dark"] .blog-nav{background:#111c2e!important;border-color:#29384e!important}
+html[data-theme="dark"] .blog-nav .nav-links a:hover{color:#8db6ff}
+html[data-theme="dark"] .mobile-menu-toggle span{background:#e8eef8}
+html[data-theme="dark"] .cms-detail-body a,html[data-theme="dark"] .site-footer a{color:#8db6ff}
+
+html[data-theme="dark"] .blog-hero{background-color:rgba(3,9,20,.48);background-blend-mode:multiply}
+html[data-theme="dark"] .blog-hero .hero-content :is(h1,p){color:#f8fbff!important;text-shadow:0 2px 12px rgba(0,0,0,.38)}
+html[data-theme="dark"] .blog-hero .hero-search input{background:#0b1220!important;color:#f8fbff!important;border-color:#53647e!important}
+html[data-theme="dark"] .blog-hero .hero-search input::placeholder{color:#b8c5d8!important}
+html[data-theme="dark"] .featured-section{background:#0b1220;color:#e8eef8}
+html[data-theme="dark"] .featured-section :is(h1,h2,h3,p,a){color:#e8eef8}
+html[data-theme="dark"] .featured-section :is(.article-card,.blog-card,.story-card){background:#111c2e!important;border-color:#29384e!important}
+html[data-theme="dark"] .featured-section :is(.article-card,.blog-card,.story-card) :is(h2,h3,p,span,a){color:#e8eef8!important}
+html[data-theme="dark"] .contributor-cta :is(h1,h2,h3,p){color:#f8fbff!important}

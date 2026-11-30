@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import {
   HandHeartIcon,
   MessageCircleIcon,
   Repeat2Icon,
-  BookmarkIcon,
-  BookmarkCheckIcon,
+  FileTextIcon,
   HeadphonesIcon,
   ShareIcon,
 } from "@animateicons/react/lucide";
@@ -46,7 +44,7 @@ export function ArticleEngagement({ articleId, title, url, listenText }: Props) 
         return response.json();
       })
       .then((data: Engagement) => { if (active) setState(data); })
-      .catch((error: Error) => { if (active) setNotice(error.message); });
+      .catch(() => { if (active) setState(initialState); });
     return () => { active = false; };
   }, [articleId, isLoaded, isSignedIn]);
 
@@ -93,36 +91,33 @@ export function ArticleEngagement({ articleId, title, url, listenText }: Props) 
 
   return (
     <section className="article-engagement" aria-label="Article actions">
-      <div className="article-engagement-group">
-        <button type="button" className={`article-action${state.userClaps > 0 ? " is-active" : ""}`} onClick={() => update("clap")} disabled={loading} aria-label={`Appreciate, ${state.totalClaps} appreciations`} data-tooltip={`Appreciate · ${state.totalClaps}`}>
-          <HandHeartIcon size={23} />
-          <span className="article-action-count">{state.totalClaps}</span>
-        </button>
-        <a className="article-action" href="#comments" aria-label="Comments" data-tooltip="Comments">
-          <MessageCircleIcon size={23} />
-        </a>
-        <button type="button" className={`article-action${state.hasReposted ? " is-active" : ""}`} onClick={() => update("repost")} disabled={loading} aria-label={`Repost, ${state.totalReposts} reposts`} data-tooltip={`Repost · ${state.totalReposts}`}>
-          <Repeat2Icon size={23} />
-          <span className="article-action-count">{state.totalReposts}</span>
-        </button>
+      <div className="article-engagement-side article-engagement-side-left">
+        <div className="article-engagement-group">
+          <button type="button" className={`article-action${state.userClaps > 0 ? " is-active" : ""}`} onClick={() => update("clap")} disabled={loading} aria-label={`Appreciate, ${state.totalClaps} appreciations`} data-tooltip={`Appreciate · ${state.totalClaps}`}>
+            <HandHeartIcon size={23} />
+            <span className="article-action-count">{state.totalClaps}</span>
+          </button>
+          <a className="article-action" href="#comments" aria-label="Comments" data-tooltip="Comments">
+            <MessageCircleIcon size={23} />
+          </a>
+          <button type="button" className={`article-action${state.hasReposted ? " is-active" : ""}`} onClick={() => update("repost")} disabled={loading} aria-label={`Repost, ${state.totalReposts} reposts`} data-tooltip={`Repost · ${state.totalReposts}`}>
+            <Repeat2Icon size={23} />
+            <span className="article-action-count">{state.totalReposts}</span>
+          </button>
+        </div>
       </div>
-      <span className="article-action-divider" aria-hidden="true" />
-      <div className="article-engagement-group">
-        <button type="button" className={`article-action${state.isBookmarked ? " is-active" : ""}`} onClick={() => update("bookmark")} disabled={loading} aria-label={state.isBookmarked ? "Remove bookmark" : "Save article"} data-tooltip={state.isBookmarked ? "Remove bookmark" : "Save article"}>
-          <BookmarkIcon size={23} />
-        </button>
-        <Link href="/saved-articles" className="article-action" aria-label="My saved articles" data-tooltip="My saved articles">
-          <BookmarkCheckIcon size={23} />
-        </Link>
-      </div>
-      <span className="article-action-divider" aria-hidden="true" />
-      <div className="article-engagement-group">
-        <button type="button" className={`article-action${speaking ? " is-active" : ""}`} onClick={listen} aria-label={speaking ? "Stop listening" : "Listen to article"} data-tooltip={speaking ? "Stop listening" : "Listen to article"}>
-          <HeadphonesIcon size={23} />
-        </button>
-        <button type="button" className="article-action" onClick={share} aria-label="Share article" data-tooltip="Share article">
-          <ShareIcon size={23} />
-        </button>
+      <div className="article-engagement-side article-engagement-side-right">
+        <div className="article-engagement-group">
+          <button type="button" className={`article-action${state.isBookmarked ? " is-active" : ""}`} onClick={() => update("bookmark")} disabled={loading} aria-label={state.isBookmarked ? "Remove saved article" : "Save article"} data-tooltip={state.isBookmarked ? "Remove saved article" : "Save article"}>
+            <FileTextIcon size={23} />
+          </button>
+          <button type="button" className={`article-action${speaking ? " is-active" : ""}`} onClick={listen} aria-label={speaking ? "Stop listening" : "Listen to article"} data-tooltip={speaking ? "Stop listening" : "Listen to article"}>
+            <HeadphonesIcon size={23} />
+          </button>
+          <button type="button" className="article-action" onClick={share} aria-label="Share article" data-tooltip="Share article">
+            <ShareIcon size={23} />
+          </button>
+        </div>
       </div>
       {!isLoaded ? null : !isSignedIn ? (
         <p className="article-engagement-auth-note">Sign in to sync your article activity.</p>
