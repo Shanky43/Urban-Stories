@@ -16,7 +16,7 @@ export function SiteHeaderNav() {
         <Link href="/" className="brand-logo" aria-label="Urban Stories – Go to homepage" onClick={close}>
           <picture className="brand-logo-picture">
             <Image src="/branding/urban-stories-logo.svg" alt="Urban Stories" width={190} height={42} priority className="brand-logo-light" />
-            <Image src="/branding/urban-stories-logo-dark.svg" alt="Urban Stories" width={190} height={42} priority className="brand-logo-dark" />
+            <Image src="/Urban Stories Dark Mode Logo.png" alt="Urban Stories" width={190} height={42} priority className="brand-logo-dark" />
           </picture>
         </Link>
         <button className="mobile-menu-toggle" type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>

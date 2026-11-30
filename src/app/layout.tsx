@@ -12,6 +12,6 @@ export async function generateMetadata():Promise<Metadata>{
  const title=settings?.defaultSeoTitle||settings?.siteName||"Urban Stories";
  const description=settings?.defaultSeoDescription||settings?.description;
  const image=settings?.defaultSocialImage?.asset?.url;
- return {title:{default:title,template:"%s | "+(settings?.siteName||"Urban Stories")},description,applicationName:settings?.siteName,icons:settings?.favicon?.asset?.url?{icon:settings.favicon.asset.url}:undefined,openGraph:{type:"website",siteName:settings?.siteName,title,description,images:image?[image]:undefined},twitter:{card:"summary_large_image",title,description,images:image?[image]:undefined}};
+ return {title:{default:title,template:"%s | "+(settings?.siteName||"Urban Stories")},description,applicationName:settings?.siteName,icons:{icon:settings?.favicon?.asset?.url||"/Modern US Swoosh Icon.png",shortcut:"/Modern US Swoosh Icon.png",apple:"/Modern US Swoosh Icon.png"},openGraph:{type:"website",siteName:settings?.siteName,title,description,images:image?[image]:undefined},twitter:{card:"summary_large_image",title,description,images:image?[image]:undefined}};
 }
 export default function RootLayout({children}:{children:React.ReactNode}){const publishableKey=process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;return <html lang="en" suppressHydrationWarning><body><ThemeProvider>{publishableKey?<AuthProvider publishableKey={publishableKey}>{children}</AuthProvider>:children}</ThemeProvider></body></html>}

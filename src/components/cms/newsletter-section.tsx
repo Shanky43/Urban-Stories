@@ -51,8 +51,8 @@ export function NewsletterSection({ content, articleSlug }: { content?: Newslett
           </button>
         </div>
         <div className="article-newsletter-art" aria-hidden="true">
-          <Image className="article-newsletter-art-light" src={content?.lightArtwork?.asset?.url || "/images/urban-stories-newsletter-light.webp"} width={620} height={310} unoptimized alt="" />
-          <Image className="article-newsletter-art-dark" src={content?.darkArtwork?.asset?.url || "/images/urban-stories-newsletter-dark.webp"} width={620} height={310} unoptimized alt="" />
+          <Image className="article-newsletter-art-light" src={"/images/newsletter-light.png"} width={1774} height={887} unoptimized alt="" />
+          <Image className="article-newsletter-art-dark" src={"/images/newsletter-dark.png"} width={1774} height={887} unoptimized alt="" />
         </div>
       </section>
 

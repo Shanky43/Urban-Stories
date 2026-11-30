@@ -1032,3 +1032,17 @@ html[data-theme="dark"] .cms-article-card .cms-card-meta span {
 html[data-theme="dark"] .cms-article-card a:hover {
   color: #8db6ff !important;
 }
+
+/* Exact uploaded newsletter artwork, selected by the active site theme. */
+.article-newsletter-art-light { display: block; }
+.article-newsletter-art-dark { display: none; }
+html[data-theme="dark"] .article-newsletter-art-light { display: none; }
+html[data-theme="dark"] .article-newsletter-art-dark { display: block; }
+
+/* Use the supplied Urban Stories brand mark in the dark navigation only. */
+.brand-logo-picture { display: inline-flex; align-items: center; }
+.brand-logo-picture .brand-logo-light,
+.brand-logo-picture .brand-logo-dark { display: block; object-fit: contain; }
+.brand-logo-picture .brand-logo-dark { display: none; }
+html[data-theme="dark"] .brand-logo-picture .brand-logo-light { display: none; }
+html[data-theme="dark"] .brand-logo-picture .brand-logo-dark { display: block; }
