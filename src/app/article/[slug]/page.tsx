@@ -86,12 +86,6 @@ export default async function ArticlePage({
             {article.readingTime && <span>{article.readingTime} min read</span>}
           </div>
         </header>
-        <ArticleEngagement
-          articleId={article._id}
-          title={article.title}
-          url={`${process.env.NEXT_PUBLIC_SITE_URL || ""}/article/${slug}`}
-          listenText={`${article.title}. ${article.excerpt || ""}. ${(article.body || []).map((block) => ((block as { children?: { text?: string }[] }).children || []).map((child) => child.text || "").join(" ")).join(" ")}`}
-        />
         {article.featuredImage && (
           <figure className="cms-detail-image">
             <img
@@ -103,6 +97,12 @@ export default async function ArticlePage({
             )}
           </figure>
         )}
+        <ArticleEngagement
+          articleId={article._id}
+          title={article.title}
+          url={`${process.env.NEXT_PUBLIC_SITE_URL || ""}/article/${slug}`}
+          listenText={`${article.title}. ${article.excerpt || ""}. ${(article.body || []).map((block) => ((block as { children?: { text?: string }[] }).children || []).map((child) => child.text || "").join(" ")).join(" ")}`}
+        />
         <div className="cms-detail-body">
           <PortableContent value={article.body || []} />
         </div>

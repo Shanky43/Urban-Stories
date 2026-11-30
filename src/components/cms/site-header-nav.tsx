@@ -3,9 +3,12 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import { MoonIcon, SunIcon } from "@animateicons/react/lucide";
+import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeaderNav() {
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const close = () => setOpen(false);
   return (
     <header className="blog-nav">
@@ -17,6 +20,7 @@ export function SiteHeaderNav() {
           <span /><span /><span />
         </button>
         <nav id="primary-navigation" className={"nav-links" + (open ? " is-open" : "")} aria-label="Main navigation">
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} data-tooltip={theme === "dark" ? "Light mode" : "Dark mode"}>{theme === "dark" ? <SunIcon size={21} /> : <MoonIcon size={21} />}</button>
           <Link href="/about" onClick={close}>Our Story</Link>
           <Link href="/#topics" onClick={close}>Categories</Link>
           <Link href="/contributor/editor" onClick={close}>Write</Link>
