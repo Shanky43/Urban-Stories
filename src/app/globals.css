@@ -1114,3 +1114,39 @@ html[data-theme="dark"] .article-newsletter-art-dark { display: block !important
 @media (max-width: 700px) {
   .article-newsletter { margin: 32px auto 42px; }
 }
+
+/* Article newsletter artwork: one centered, full-width clickable image. */
+.article-newsletter {
+  display: block !important;
+  width: min(calc(100% - 48px), 1320px) !important;
+  margin: 64px auto 56px !important;
+  padding: 32px 0 !important;
+  text-align: center;
+}
+.article-newsletter-image-trigger {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+}
+.article-newsletter-image-trigger img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.article-newsletter-image-trigger:focus-visible {
+  outline: 3px solid var(--us-accent, #397cf0);
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  .article-newsletter { width: calc(100% - 28px) !important; margin: 40px auto !important; padding: 18px 0 !important; }
+}
