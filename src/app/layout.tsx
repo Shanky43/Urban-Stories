@@ -5,6 +5,7 @@ import {SITE_QUERY} from "@/lib/sanity/queries";
 import type {SiteSettings} from "@/lib/sanity/types";
 import "./globals.css";
 import {AuthProvider} from "@/lib/auth/clerk-provider";
+import {ThemeProvider} from "@/components/theme-provider";
 
 export async function generateMetadata():Promise<Metadata>{
  const settings=await sanityFetch<SiteSettings>({query:SITE_QUERY,tags:["settings"]});
@@ -13,4 +14,4 @@ export async function generateMetadata():Promise<Metadata>{
  const image=settings?.defaultSocialImage?.asset?.url;
  return {title:{default:title,template:"%s | "+(settings?.siteName||"Urban Stories")},description,applicationName:settings?.siteName,icons:settings?.favicon?.asset?.url?{icon:settings.favicon.asset.url}:undefined,openGraph:{type:"website",siteName:settings?.siteName,title,description,images:image?[image]:undefined},twitter:{card:"summary_large_image",title,description,images:image?[image]:undefined}};
 }
-export default function RootLayout({children}:{children:React.ReactNode}){const publishableKey=process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;return <html lang="en"><body>{publishableKey?<AuthProvider publishableKey={publishableKey}>{children}</AuthProvider>:children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){const publishableKey=process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;return <html lang="en" suppressHydrationWarning><body><ThemeProvider>{publishableKey?<AuthProvider publishableKey={publishableKey}>{children}</AuthProvider>:children}</ThemeProvider></body></html>}

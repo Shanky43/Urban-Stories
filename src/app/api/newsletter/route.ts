@@ -3,10 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sendUrbanStoriesEmail } from "@/lib/email/community";
 import { getWriteClient } from "@/lib/sanity/write-client";
+import { createClient } from "@supabase/supabase-js";
 
 const subscriptionSchema = z.object({
   email: z.string().trim().email().max(254),
   website: z.string().max(0).optional(),
+  articleSlug: z.string().trim().min(1).max(180).regex(/^[a-z0-9-]+$/i).optional(),
 });
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
 const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
@@ -24,6 +26,7 @@ export async function POST(request: NextRequest) {
     if (parsed.data.website) return NextResponse.json({ message: "Please check your inbox to confirm your subscription." });
 
     const email = parsed.data.email.toLowerCase();
+    const articleSlug = parsed.data.articleSlug || null;
     const client = getWriteClient();
     const subscriberId = `newsletterSubscriber-${hash(email).slice(0, 40)}`;
     const existing = await client.fetch<{ _id: string; status: string; lastConfirmationSentAt?: string } | null>(
@@ -53,15 +56,30 @@ export async function POST(request: NextRequest) {
       _type: "newsletterSubscriber",
       email,
       status: "pending",
+      sourceArticleSlug: articleSlug || undefined,
       createdAt: now,
     });
     await client.patch(subscriber._id).set({
       status: "pending",
+      sourceArticleSlug: articleSlug || undefined,
       confirmationTokenHash,
       confirmationExpiresAt: expiresAt,
       unsubscribeTokenHash,
       updatedAt: now,
     }).commit();
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!supabaseUrl || !supabaseKey) throw new Error("Supabase newsletter storage is not configured.");
+    const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { error: syncError } = await supabase.rpc("register_newsletter_pending", {
+      p_email: email,
+      p_sanity_subscriber_id: subscriber._id,
+      p_confirmation_token_hash: confirmationTokenHash,
+      p_source_article_slug: articleSlug,
+      p_unsubscribe_token_hash: unsubscribeTokenHash,
+    });
+    if (syncError) throw syncError;
 
     try {
       const sent = await sendUrbanStoriesEmail({
@@ -107,6 +125,13 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "This confirmation link is invalid or has expired. Please subscribe again." }, { status: 410 });
     }
     await client.patch(subscriber._id).set({ status: "subscribed", confirmedAt: new Date().toISOString(), updatedAt: new Date().toISOString() }).unset(["confirmationTokenHash", "confirmationExpiresAt"]).commit();
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (supabaseUrl && supabaseKey) {
+      const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } });
+      const { error } = await supabase.rpc("confirm_newsletter_subscription", { p_confirmation_token_hash: hash(token) });
+      if (error) console.error("Newsletter Supabase confirmation sync failed", error);
+    }
     return NextResponse.redirect(new URL("/?newsletter=confirmed", request.url));
   } catch (error) {
     console.error("Newsletter confirmation failed", error);
