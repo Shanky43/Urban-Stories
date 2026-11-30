@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Link from "next/link";
-import Image from "next/image";
 import { imageUrl } from "@/lib/sanity/image";
-import { NewsletterForm } from "@/components/community/newsletter-form";
 import { SiteHeaderNav } from "@/components/cms/site-header-nav";
 
 const existingFooterRoutes = new Set(["/", "/about", "/contact", "/search", "/contributor/editor", "/contributor/dashboard", "/admin"]);
@@ -46,11 +44,7 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
           </Link>
           <p>Stories beyond boundaries. Perspectives for curious minds.</p>
         </div>
-        <div className="site-footer-newsletter">
-          <h2>Stay in the Story.</h2>
-          <p>Get fresh perspectives on technology, culture and travel delivered straight to your inbox.</p>
-          <NewsletterForm />
-        </div>
+
       </div>
       <div className="blog-container site-footer-bottom">
         <nav className="footer-bottom-links" aria-label="Footer navigation">

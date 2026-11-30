@@ -940,3 +940,66 @@ html[data-theme="dark"] .featured-section :is(h1,h2,h3,p,a){color:#e8eef8}
 html[data-theme="dark"] .featured-section :is(.article-card,.blog-card,.story-card){background:#111c2e!important;border-color:#29384e!important}
 html[data-theme="dark"] .featured-section :is(.article-card,.blog-card,.story-card) :is(h2,h3,p,span,a){color:#e8eef8!important}
 html[data-theme="dark"] .contributor-cta :is(h1,h2,h3,p){color:#f8fbff!important}
+
+/* Article-only Urban Stories newsletter banner */
+.article-newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(20px,4vw,64px);width:min(100% - 48px,1180px);margin:64px auto 56px;padding:clamp(20px,3vw,36px) 0;border-top:1px solid var(--us-border,#e2e8f0);border-bottom:1px solid var(--us-border,#e2e8f0);overflow:hidden}
+.article-newsletter-copy{min-width:0}
+.article-newsletter-eyebrow{margin:0 0 12px;color:var(--us-accent,#397cf0);font-size:11px;font-weight:800;letter-spacing:.13em}
+.article-newsletter-copy h2{margin:0 0 16px;color:var(--us-text,#14243b);font-size:clamp(30px,4.2vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.06}
+.article-newsletter-copy>p:not(.article-newsletter-eyebrow){max-width:560px;margin:0 0 24px;color:var(--us-muted,#64748b);font-size:clamp(15px,1.5vw,19px);line-height:1.65}
+.article-newsletter-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border:0;border-radius:12px;background:#155eef;color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 22px rgba(21,94,239,.2);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.article-newsletter-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(21,94,239,.28)}
+.article-newsletter-art{min-width:0;display:flex;align-items:center;justify-content:center}
+.article-newsletter-art img{display:block;width:100%;height:auto;object-fit:contain}
+.article-newsletter-art-dark{display:none!important}
+html[data-theme="dark"] .article-newsletter{border-color:#29384e}
+html[data-theme="dark"] .article-newsletter-art-light{display:none!important}
+html[data-theme="dark"] .article-newsletter-art-dark{display:block!important}
+html[data-theme="dark"] .article-newsletter-copy h2{color:#f8fbff}
+html[data-theme="dark"] .article-newsletter-copy>p:not(.article-newsletter-eyebrow){color:#c3d0e3}
+.newsletter-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(4,12,27,.66);backdrop-filter:blur(7px)}
+.newsletter-modal{position:relative;width:min(100%,460px);padding:34px;border:1px solid var(--us-border,#e2e8f0);border-radius:20px;background:var(--us-surface,#fff);color:var(--us-text,#14243b);box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.newsletter-modal-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--us-soft,#f1f5f9);color:var(--us-text,#14243b);cursor:pointer}
+.newsletter-modal-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:15px;background:#e9f1ff;color:#155eef}
+.newsletter-modal h2{margin:0 0 10px;color:var(--us-text,#14243b);font-size:28px;line-height:1.15;letter-spacing:-.03em}
+.newsletter-modal>p:not(.article-newsletter-eyebrow){margin:0 0 22px;color:var(--us-muted,#64748b);font-size:14px;line-height:1.6}
+.newsletter-modal form{display:grid;gap:9px}
+.newsletter-modal form label{color:var(--us-text,#14243b);font-size:13px;font-weight:650}
+.newsletter-modal form input{width:100%;height:48px;padding:0 14px;border:1px solid var(--us-border,#e2e8f0);border-radius:9px;background:var(--us-bg,#fff);color:var(--us-text,#14243b);outline-offset:2px}
+.newsletter-modal form button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:5px;border:0;border-radius:9px;background:#155eef;color:#fff;font-weight:700;cursor:pointer}
+.newsletter-modal form button:disabled{opacity:.65;cursor:wait}
+.newsletter-modal small{display:block;margin-top:17px;color:var(--us-muted,#64748b);font-size:12px;text-align:center}
+.newsletter-modal-feedback{margin:15px 0 0;color:#16834a;font-size:13px;line-height:1.5}
+.newsletter-modal-feedback.is-error{color:#dc4b4b}
+.newsletter-spinner{animation:newsletter-spin 1s linear infinite}
+@keyframes newsletter-spin{to{transform:rotate(360deg)}}
+html[data-theme="dark"] .newsletter-modal{background:#111c2e;border-color:#394b64;color:#e8eef8}
+html[data-theme="dark"] .newsletter-modal h2,html[data-theme="dark"] .newsletter-modal form label{color:#f8fbff}
+html[data-theme="dark"] .newsletter-modal>p:not(.article-newsletter-eyebrow),html[data-theme="dark"] .newsletter-modal small{color:#c3d0e3}
+html[data-theme="dark"] .newsletter-modal form input{background:#0b1220;color:#f8fbff;border-color:#394b64}
+html[data-theme="dark"] .newsletter-modal-close{background:#1a2940;color:#f8fbff}
+@media(max-width:760px){.article-newsletter{grid-template-columns:1fr;gap:12px;width:min(100% - 32px,620px);margin:42px auto;padding:28px 0}.article-newsletter-copy h2{font-size:clamp(32px,9vw,44px)}.article-newsletter-art{order:-1}.article-newsletter-art img{max-width:520px}.article-newsletter-cta{min-height:50px;font-size:15px}.newsletter-modal{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){.article-newsletter-cta,.newsletter-spinner{animation:none;transition:none}}
+
+.newsletter-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:newsletter-spin 1s linear infinite}
+.site-footer-grid{grid-template-columns:1fr}
+
+/* Ensure Sanity-powered homepage/blog cards remain readable in dark mode. */
+html[data-theme="dark"] .cms-article-card,
+html[data-theme="dark"] .cms-article-card .cms-card-body {
+  background: #111c2e !important;
+  color: #e8eef8 !important;
+  border-color: #29384e !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body h3,
+html[data-theme="dark"] .cms-article-card .cms-card-body h3 a,
+html[data-theme="dark"] .cms-article-card .cms-card-meta a {
+  color: #f8fbff !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-card-body p,
+html[data-theme="dark"] .cms-article-card .cms-card-meta {
+  color: #c3d0e3 !important;
+}
+html[data-theme="dark"] .cms-article-card .cms-category-label {
+  color: #8bb7ff !important;
+}

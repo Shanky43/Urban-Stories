@@ -12,6 +12,7 @@ import { SITE_QUERY, NAV_QUERY, FOOTER_QUERY } from "@/lib/sanity/queries";
 import type { Article, SiteSettings } from "@/lib/sanity/types";
 import { ArticleEngagement } from "@/components/cms/article-engagement";
 import { ArticleComments } from "@/components/cms/article-comments";
+import { NewsletterSection, type NewsletterContent } from "@/components/cms/newsletter-section";
 
 export async function generateMetadata({
   params,
@@ -127,6 +128,7 @@ export default async function ArticlePage({
           </section>
         )}
       </article>
+      <NewsletterSection content={footer?.newsletter as NewsletterContent | undefined} articleSlug={slug} />
       <SiteFooter settings={settings} footer={footer} />
     </main>
   );
