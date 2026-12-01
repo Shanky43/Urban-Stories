@@ -7,7 +7,7 @@ import HomepageStoryExplorer from "@/components/homepage-story-explorer";
 
 export default function BlogHome({settings,navigation,footer,home,categories,articles,exploreArticles}:{settings:SiteSettings;navigation:NavigationData|null;footer:FooterData|null;home:HomeData|null;categories:Category[];articles:Article[];exploreArticles:Article[]}){
  const hero=home?.hero;
- const sections=(home?.sections||[]).filter(section=>section.visible!==false);
+ const sections=(home?.sections||[]).filter(section=>section.visible!==false&&section.sectionType!=="latest");
  return <main className="blog-site">
   <SiteHeader settings={settings} navigation={navigation}/>
   {hero&&<section className="blog-hero" style={hero.backgroundImage?{backgroundImage:"linear-gradient(#1f304e99,#1f304e99),url("+imageUrl(hero.backgroundImage,1800)+")"}:undefined}>
