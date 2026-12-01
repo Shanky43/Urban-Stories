@@ -12,6 +12,7 @@ import { SITE_QUERY, NAV_QUERY, FOOTER_QUERY } from "@/lib/sanity/queries";
 import type { Article, SiteSettings } from "@/lib/sanity/types";
 import { ArticleEngagement } from "@/components/cms/article-engagement";
 import { ArticleComments } from "@/components/cms/article-comments";
+import { ArticleSectionRenderer } from "@/components/cms/article-section-renderer";
 import { NewsletterSection, type NewsletterContent } from "@/components/cms/newsletter-section";
 
 export async function generateMetadata({
@@ -107,6 +108,7 @@ export default async function ArticlePage({
         <div className="cms-detail-body">
           <PortableContent value={article.body || []} />
         </div>
+        <ArticleSectionRenderer sections={article.sections} articleSlug={slug} />
         <ArticleComments articleId={article._id} />
         {article.author && (
           <aside className="cms-author-box">

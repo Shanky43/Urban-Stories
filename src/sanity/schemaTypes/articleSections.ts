@@ -1,0 +1,49 @@
+import { defineField, defineType } from "sanity";
+
+export const publicationProfile = defineType({
+  name: "publicationProfile", title: "Publication profile", type: "object",
+  fields: [
+    defineField({ name: "name", title: "Publication / author name", type: "string", validation: (Rule) => Rule.required().max(100) }),
+    defineField({ name: "logo", title: "Profile image / logo", type: "image", options: { hotspot: true } }),
+    defineField({ name: "followers", title: "Follower count", type: "string", description: "Example: 118M followers" }),
+    defineField({ name: "metadata", title: "Additional metadata", type: "string", description: "Example: 162 following or Last published 6 days ago" }),
+    defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+    defineField({ name: "followUrl", title: "Follow URL", type: "url", validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }) }),
+    defineField({ name: "followLabel", title: "Follow button label", type: "string", initialValue: "Follow" }),
+    defineField({ name: "visible", title: "Visible", type: "boolean", initialValue: true }),
+    defineField({ name: "displayOrder", title: "Display order", type: "number", initialValue: 0 }),
+  ],
+  preview: { select: { title: "name", media: "logo", subtitle: "followers" } },
+});
+
+const enabledField = defineField({ name: "enabled", title: "Enable section", type: "boolean", initialValue: true });
+
+export const publicationFollowSection = defineType({
+  name: "publicationFollowSection", title: "Publication / author follow", type: "object",
+  fields: [enabledField, defineField({ name: "heading", title: "Section heading", type: "string", initialValue: "Discover more voices" }), defineField({ name: "profiles", title: "Profiles", type: "array", of: [{ type: "publicationProfile" }], validation: (Rule) => Rule.min(1) })],
+  preview: { select: { title: "heading" }, prepare: ({ title }) => ({ title: title || "Publication / author follow" }) },
+});
+
+export const articleNewsletterSection = defineType({
+  name: "articleNewsletterSection", title: "Newsletter subscription", type: "object",
+  fields: [enabledField, defineField({ name: "successMessage", title: "Success message", type: "string", initialValue: "Check your inbox to confirm your subscription." })],
+  preview: { prepare: () => ({ title: "Newsletter subscription" }) },
+});
+
+export const articleRelatedStoriesSection = defineType({
+  name: "articleRelatedStoriesSection", title: "Related stories", type: "object",
+  fields: [enabledField, defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Related stories" }), defineField({ name: "description", title: "Description", type: "string" }), defineField({ name: "articles", title: "Articles", type: "array", of: [{ type: "reference", to: [{ type: "article" }] }], validation: (Rule) => Rule.max(6) })],
+  preview: { select: { title: "heading" }, prepare: ({ title }) => ({ title: title || "Related stories" }) },
+});
+
+export const articleAuthorProfileSection = defineType({
+  name: "articleAuthorProfileSection", title: "Author profile", type: "object",
+  fields: [enabledField, defineField({ name: "heading", title: "Heading", type: "string", initialValue: "About the author" }), defineField({ name: "name", title: "Display name (optional override)", type: "string" }), defineField({ name: "role", title: "Role / designation", type: "string" }), defineField({ name: "photo", title: "Profile image (optional override)", type: "image", options: { hotspot: true } }), defineField({ name: "bio", title: "Biography", type: "text", rows: 4 }), defineField({ name: "website", title: "Website", type: "url", validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }) }), defineField({ name: "ctaLabel", title: "Link label", type: "string", initialValue: "Visit profile" })],
+  preview: { select: { title: "name", media: "photo" }, prepare: ({ title, media }) => ({ title: title || "Author profile", media }) },
+});
+
+export const articleCustomCtaSection = defineType({
+  name: "articleCustomCtaSection", title: "Custom call to action", type: "object",
+  fields: [enabledField, defineField({ name: "eyebrow", title: "Eyebrow", type: "string" }), defineField({ name: "heading", title: "Heading", type: "string", validation: (Rule) => Rule.required() }), defineField({ name: "description", title: "Description", type: "text", rows: 3 }), defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }), defineField({ name: "buttonLabel", title: "Button label", type: "string", initialValue: "Learn more" }), defineField({ name: "buttonUrl", title: "Button URL", type: "url", validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }) }), defineField({ name: "style", title: "Layout", type: "string", options: { list: [{ title: "Centered", value: "centered" }, { title: "Image left", value: "imageLeft" }, { title: "Image right", value: "imageRight" }] }, initialValue: "centered" })],
+  preview: { select: { title: "heading", media: "image" }, prepare: ({ title, media }) => ({ title: title || "Custom call to action", media }) },
+});

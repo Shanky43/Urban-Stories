@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 import { getUserAccess } from "@/lib/auth/roles";
 import { getWriteClient } from "@/lib/sanity/write-client";
+import { sanityClient } from "@/lib/sanity/client";
 import { apiError } from "@/lib/community/http";
 
 const schema = z.object({ articleId: z.string().min(1), body: z.string().trim().min(2).max(2000), parentCommentId: z.string().optional() });
@@ -12,8 +13,8 @@ export async function GET(request: NextRequest) {
     const id = request.nextUrl.searchParams.get("articleId");
     if (!id) return NextResponse.json({ error: "articleId required" }, { status: 400 });
     const { userId } = await auth();
-    const client = getWriteClient();
-    const comments = await client.fetch(`*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likesCount:count(likedBy),isLiked:defined($userId) && $userId in likedBy}`, { id, userId: userId || null });
+    // Reading public comments must not depend on the write token. Only POST uses the privileged client.
+    const comments = await sanityClient.fetch(`*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likesCount:count(coalesce(likedBy, [])),isLiked:$userId != null && $userId in coalesce(likedBy, [])}`, { id, userId: userId || null });
     return NextResponse.json({ comments });
   } catch (error) { return apiError(error); }
 }
