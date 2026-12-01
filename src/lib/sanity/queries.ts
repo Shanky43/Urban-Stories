@@ -6,7 +6,7 @@ export const FOOTER_QUERY='*[_type=="siteFooter"&&_id=="siteFooter"][0]{descript
 export const CATEGORY_QUERY='*[_type=="category"]|order(displayOrder asc,name asc){_id,name,"slug":slug.current,description,image{'+img+'},featured,"parent":parentCategory->{name,"slug":slug.current}}';
 const publishedFilter='_type=="article"&&status=="published"&&defined(publishedAt)&&publishedAt<=now()';
 export const HOME_EXPLORER_QUERY='*[' + publishedFilter + ']|order(publishedAt desc,_id desc)[0...100]{' + card + '}';
-export const ARTICLE_LIST_QUERY='*['+publishedFilter+']|order(publishedAt desc,_id desc)[0...10]{'+card+'}';
+export const ARTICLE_LIST_QUERY='*['+publishedFilter+']|order(publishedAt desc,_id desc)[0...12]{'+card+'}';
 export const ARTICLE_PAGE_QUERY='*['+publishedFilter+']|order(publishedAt desc,_id desc)[0...11]{'+card+'}';
 export const ARTICLE_CURSOR_QUERY='*['+publishedFilter+'&&(publishedAt<$lastPublishedAt||(publishedAt==$lastPublishedAt&&_id<$lastId))]|order(publishedAt desc,_id desc)[0...11]{'+card+'}';
 export const HOME_QUERY='*[_type=="homePage"&&_id=="homePage"][0]{hero{eyebrow,heading,description,backgroundImage{'+img+'},"featuredArticle":featuredArticle->{'+card+'},searchPlaceholder,searchButtonLabel},sections[]|order(order asc){_key,sectionType,heading,description,visible,limit,"articles":articles[]->{'+card+'},"category":category->{name,"slug":slug.current},"promoImage":promoImage{'+img+'},promoLink{label,kind,path,url}}}';
