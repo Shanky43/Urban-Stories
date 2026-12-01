@@ -18,11 +18,14 @@ export async function GET(request: NextRequest) {
       `*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likedBy}`,
       { id },
     );
-    const comments = documents.map(({ likedBy = [], ...comment }) => ({
-      ...comment,
-      likesCount: likedBy.length,
-      isLiked: Boolean(userId && likedBy.includes(userId)),
-    }));
+    const comments = documents.map(({ likedBy, ...comment }) => {
+      const safeLikedBy = Array.isArray(likedBy) ? likedBy : [];
+      return {
+        ...comment,
+        likesCount: safeLikedBy.length,
+        isLiked: Boolean(userId && safeLikedBy.includes(userId)),
+      };
+    });
     return NextResponse.json({ comments });
   } catch (error) { console.error("Failed to load article comments", error); return apiError(error); }
 }
