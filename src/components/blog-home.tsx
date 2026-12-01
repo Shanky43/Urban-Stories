@@ -42,22 +42,25 @@ export default function BlogHome({settings,navigation,footer,home,categories,art
    else if(section.sectionType==="editorsPicks")selected=articles.filter(article=>article.editorsPick);
    else if(section.sectionType==="categoryStories")selected=articles.filter(article=>article.category?.slug===section.category?.slug);
    else selected=articles;
-   const limit=section.limit||10;
-   return <section className={section.sectionType==="latest"?"latest-blog-section blog-container":"featured-section blog-container"} key={section._key}>
-    {section.sectionType==="latest"?
-     <div className="latest-blog-main">
-      <div className="latest-blog-heading"><h2>{section.heading||"Latest"}</h2>{section.description&&<p>{section.description}</p>}</div>
-      {selected.length?<div className="latest-blog-list">{selected.slice(0,limit).map(article=><LatestStoryRow key={article._id} article={article}/>)}</div>:<p className="latest-blog-empty">No stories have been published yet. Check back soon.</p>}
-      <div className="latest-blog-footer"><Link href="/blogs">See all stories <span aria-hidden="true">→</span></Link></div>
-     </div>:
-     <>
-      <div className="section-heading"><h2>{section.heading}</h2><p>{section.description}</p></div>
-      {section.sectionType==="newsletter"?<div className="cms-newsletter"><h2>{section.heading}</h2><p>{section.description}</p></div>:
-       section.sectionType==="promo"?<div className="cms-promo">{section.promoImage&&<img src={imageUrl(section.promoImage,1200)} alt={section.heading||""}/>}<div><h2>{section.heading}</h2><p>{section.description}</p>{section.promoLink?.label&&<Link href={section.promoLink.path||section.promoLink.url||"#"}>{section.promoLink.label}</Link>}</div></div>:
-       <div className="cms-article-grid">{selected.slice(0,limit).map(article=><ArticleCard key={article._id} article={article}/>)}</div>}
-     </>}
+   const limit=section.limit||4;
+   return <section className="featured-section blog-container" key={section._key}>
+    <div className="section-heading"><h2>{section.heading}</h2><p>{section.description}</p></div>
+    {section.sectionType==="newsletter"?<div className="cms-newsletter"><h2>{section.heading}</h2><p>{section.description}</p></div>:
+     section.sectionType==="promo"?<div className="cms-promo">{section.promoImage&&<img src={imageUrl(section.promoImage,1200)} alt={section.heading||""}/>}<div><h2>{section.heading}</h2><p>{section.description}</p>{section.promoLink?.label&&<Link href={section.promoLink.path||section.promoLink.url||"#"}>{section.promoLink.label}</Link>}</div></div>:
+     <div className="cms-article-grid">{selected.slice(0,limit).map(article=><ArticleCard key={article._id} article={article}/>)}</div>}
    </section>;
   })}
+  {(()=>{
+   const latestConfig=sections.find(section=>section.sectionType==="latest");
+   const latestArticles=[...articles].sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,latestConfig?.limit||6);
+   return <section className="latest-blog-section blog-container" aria-labelledby="latest-blog-heading">
+    <div className="latest-blog-main">
+     <div className="latest-blog-heading"><h2 id="latest-blog-heading">{latestConfig?.heading||"Latest"}</h2>{latestConfig?.description&&<p>{latestConfig.description}</p>}</div>
+     {latestArticles.length?<div className="latest-blog-list">{latestArticles.map(article=><LatestStoryRow key={article._id} article={article}/>)}</div>:<p className="latest-blog-empty">No stories have been published yet. Check back soon.</p>}
+     <div className="latest-blog-footer"><Link href="/blogs">See all stories <span aria-hidden="true">→</span></Link></div>
+    </div>
+   </section>;
+  })()}
   {categories.length>0&&<section className="blog-container cms-topics" id="topics"><div>{categories.map(category=><Link key={category._id} href={"/category/"+category.slug}>{category.name}</Link>)}</div></section>}
   <SiteFooter settings={settings} footer={footer}/>
  </main>;
