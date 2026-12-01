@@ -18,8 +18,6 @@ type AboutPageData = {
   ctaTitle?: string; ctaDescription?: string; ctaButtons?: {_key?: string; label: string; href: string; style?: string}[];
   seo?: {title?: string; description?: string; noIndex?: boolean; socialImage?: AboutImage};
 };
-export const dynamic = "force-dynamic";
-
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://urbanstories.vercel.app").replace(/\/$/, "");
 
 export async function generateMetadata(): Promise<Metadata> {
