@@ -28,7 +28,10 @@ export async function GET(request: NextRequest) {
       };
     });
     return NextResponse.json({ comments });
-  } catch (error) { console.error("Failed to load article comments", error); return apiError(error); }
+  } catch (error) {
+    console.error("Failed to load article comments", error);
+    return apiError(error);
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -46,8 +49,33 @@ export async function POST(request: NextRequest) {
       parentOwner = parent.clerkUserId || null;
     }
     const user = access.profile;
-    const doc = await client.create({ _type: "comment", article: { _type: "reference", _ref: data.articleId }, ...(data.parentCommentId ? { parentComment: { _type: "reference", _ref: data.parentCommentId } } : {}), clerkUserId: access.userId, authorName: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Reader", authorImage: user.imageUrl, body: data.body, createdAt: new Date().toISOString(), status: "visible", likedBy: [] });
-    if (data.parentCommentId && parentOwner) await sendCommunityNotification({ recipientUserId: parentOwner, actorUserId: access.userId, actorName: [user.firstName, user.lastName].filter(Boolean).join(" ") || "A reader", articleTitle: "your comment", articleUrl: `${process.env.NEXT_PUBLIC_SITE_URL || ""}`, kind: "reply", commentPreview: data.body });
+    const authorName = [user.firstName, user.lastName].filter(Boolean).join(" ") || "Reader";
+    const doc = await client.create({
+      _type: "comment",
+      article: { _type: "reference", _ref: data.articleId },
+      ...(data.parentCommentId ? { parentComment: { _type: "reference", _ref: data.parentCommentId } } : {}),
+      clerkUserId: access.userId,
+      authorName,
+      authorImage: user.imageUrl,
+      body: data.body,
+      createdAt: new Date().toISOString(),
+      status: "visible",
+      likedBy: [],
+    });
+    if (data.parentCommentId && parentOwner) {
+      await sendCommunityNotification({
+        recipientUserId: parentOwner,
+        actorUserId: access.userId,
+        actorName: authorName,
+        articleTitle: "your comment",
+        articleUrl: `${process.env.NEXT_PUBLIC_SITE_URL || ""}`,
+        kind: "reply",
+        commentPreview: data.body,
+      });
+    }
     return NextResponse.json({ comment: { _id: doc._id } }, { status: 201 });
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    console.error("Failed to create community comment", error);
+    return apiError(error);
+  }
 }
