@@ -5,6 +5,7 @@ export const NAV_QUERY='*[_type=="navigation"&&_id=="mainNavigation"][0]{title,i
 export const FOOTER_QUERY='*[_type=="siteFooter"&&_id=="siteFooter"][0]{description,logo{'+img+'},contributorCtaImage{'+img+'},groups[]|order(order asc){title,links[visible!=false]|order(order asc){label,kind,path,url,"page":page->{"slug":slug.current},"article":article->{"slug":slug.current},"category":category->{"slug":slug.current},openInNewTab}},socialLinks,newsletter{...,lightArtwork{asset->{url}},darkArtwork{asset->{url}}},copyrightText}';
 export const CATEGORY_QUERY='*[_type=="category"]|order(displayOrder asc,name asc){_id,name,"slug":slug.current,description,image{'+img+'},featured,"parent":parentCategory->{name,"slug":slug.current}}';
 const publishedFilter='_type=="article"&&status=="published"&&defined(publishedAt)&&publishedAt<=now()';
+export const HOME_EXPLORER_QUERY='*[' + publishedFilter + ']|order(publishedAt desc,_id desc)[0...100]{' + card + '}';
 export const ARTICLE_LIST_QUERY='*['+publishedFilter+']|order(publishedAt desc,_id desc)[0...10]{'+card+'}';
 export const ARTICLE_PAGE_QUERY='*['+publishedFilter+']|order(publishedAt desc,_id desc)[0...11]{'+card+'}';
 export const ARTICLE_CURSOR_QUERY='*['+publishedFilter+'&&(publishedAt<$lastPublishedAt||(publishedAt==$lastPublishedAt&&_id<$lastId))]|order(publishedAt desc,_id desc)[0...11]{'+card+'}';
