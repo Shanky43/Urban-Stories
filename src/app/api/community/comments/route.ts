@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     if (!article) return NextResponse.json({ error: "Article not found" }, { status: 404 });
     let parentOwner: string | null = null;
     if (data.parentCommentId) {
-      const parent = await client.fetch('*[_type=="comment" && _id==$parentId && article._ref==$articleId && status=="visible"][0]{_id,parentComment,clerkUserId,articleTitle:article->title,articleSlug:article->slug.current}', { parentId: data.parentCommentId, articleId: data.articleId });
+      const parent = await client.fetch('*[_type=="comment" && _id==$parentId && article._ref==$articleId && status=="visible"][0]{_id,parentComment,clerkUserId}', { parentId: data.parentCommentId, articleId: data.articleId });
       if (!parent || parent.parentComment?._ref) return NextResponse.json({ error: "Reply target not found" }, { status: 404 });
       parentOwner = parent.clerkUserId || null;
     }
