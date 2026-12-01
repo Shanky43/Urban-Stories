@@ -12,9 +12,11 @@ type Section = {
   eyebrow?: string; image?: { asset?: { url?: string } }; buttonLabel?: string; buttonUrl?: string; style?: string;
 };
 
-export function ArticleSectionRenderer({ sections = [], articleSlug }: { sections?: Section[]; articleSlug: string }) {
+export function ArticleSectionRenderer({ sections, articleSlug }: { sections?: Section[] | null; articleSlug: string }) {
+  const safeSections = Array.isArray(sections) ? sections.filter((section): section is Section => Boolean(section)) : [];
+
   return <div className="article-section-stack">
-    {sections.map((section) => {
+    {safeSections.map((section) => {
       if (section.enabled === false) return null;
       switch (section._type) {
         case "publicationFollowSection": return <PublicationFollowSection key={section._key} section={section} />;
