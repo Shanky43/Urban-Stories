@@ -24,7 +24,9 @@ export async function createClerkSupabaseClient() {
   }
 
   return createClient(url, key, {
-    accessToken: async () => (await getToken({ template: 'supabase' })) ?? null,
+    // Use Clerk's native session JWT. The legacy `supabase` JWT template is
+    // deprecated and can fail Supabase's third-party JWT key verification.
+    accessToken: async () => (await getToken()) ?? null,
     auth: {
       autoRefreshToken: false,
       persistSession: false,
