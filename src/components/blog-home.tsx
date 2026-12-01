@@ -3,8 +3,9 @@ import type {Article,Category,FooterData,HomeData,NavigationData,SiteSettings} f
 import {imageUrl} from "@/lib/sanity/image";
 import {ArticleCard} from "@/components/cms/article-card";
 import {SiteFooter,SiteHeader} from "@/components/cms/site-chrome";
+import HomepageStoryExplorer from "@/components/homepage-story-explorer";
 
-export default function BlogHome({settings,navigation,footer,home,categories,articles}:{settings:SiteSettings;navigation:NavigationData|null;footer:FooterData|null;home:HomeData|null;categories:Category[];articles:Article[]}){
+export default function BlogHome({settings,navigation,footer,home,categories,articles,exploreArticles}:{settings:SiteSettings;navigation:NavigationData|null;footer:FooterData|null;home:HomeData|null;categories:Category[];articles:Article[];exploreArticles:Article[]}){
  const hero=home?.hero;
  const sections=(home?.sections||[]).filter(section=>section.visible!==false);
  return <main className="blog-site">
@@ -33,6 +34,7 @@ export default function BlogHome({settings,navigation,footer,home,categories,art
      </>}
    </section>;
   })}
+  <HomepageStoryExplorer articles={exploreArticles} categories={categories}/>
   {categories.length>0&&<section className="blog-container cms-topics" id="topics"><div>{categories.map(category=><Link key={category._id} href={"/category/"+category.slug}>{category.name}</Link>)}</div></section>}
   <SiteFooter settings={settings} footer={footer}/>
  </main>;
