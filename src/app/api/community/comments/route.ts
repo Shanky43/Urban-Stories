@@ -14,9 +14,17 @@ export async function GET(request: NextRequest) {
     if (!id) return NextResponse.json({ error: "articleId required" }, { status: 400 });
     const { userId } = await auth();
     // Reading public comments must not depend on the write token. Only POST uses the privileged client.
-    const comments = await sanityClient.fetch(`*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likesCount:count(coalesce(likedBy, [])),isLiked:$userId != null && $userId in coalesce(likedBy, [])}`, { id, userId: userId || null });
+    const documents = await sanityClient.fetch<Array<Record<string, unknown> & { likedBy?: string[] }>>(
+      `*[_type=="comment" && article._ref==$id && status=="visible"]|order(createdAt asc){_id,body,createdAt,authorName,authorImage,clerkUserId,parentComment,likedBy}`,
+      { id },
+    );
+    const comments = documents.map(({ likedBy = [], ...comment }) => ({
+      ...comment,
+      likesCount: likedBy.length,
+      isLiked: Boolean(userId && likedBy.includes(userId)),
+    }));
     return NextResponse.json({ comments });
-  } catch (error) { return apiError(error); }
+  } catch (error) { console.error("Failed to load article comments", error); return apiError(error); }
 }
 
 export async function POST(request: NextRequest) {
