@@ -1444,3 +1444,5 @@ html[data-theme="light"] .latest-editorial-item{border-color:#e2e8f0}
  .site-footer .footer-back-top{justify-self:start;padding-left:0;border-left:0}
 }
 @media(max-width:420px){.site-footer-link-groups{grid-template-columns:1fr 1fr;gap:18px}.site-footer .site-footer-brand p{font-size:13px}}
+
+.site-footer .footer-social-placeholder{display:grid;place-items:center;width:42px;height:42px;border:1px solid #a3b4ca;border-radius:50%;color:#f4f7fc;font-size:18px;font-weight:700}
