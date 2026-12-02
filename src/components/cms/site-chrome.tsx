@@ -99,7 +99,7 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
         <nav className="footer-legal-links" aria-label="Footer links">
           {bottomLinks.map((item) => <Link key={item.label} href={item.href}>{item.label}</Link>)}
         </nav>
-        <a className="footer-back-top" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span aria-hidden="true">↑</span>Back to top</a>
+        <a className="footer-back-top" href="#"><span aria-hidden="true">↑</span>Back to top</a>
       </div>
     </footer>
   </>;
