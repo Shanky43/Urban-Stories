@@ -37,8 +37,11 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
   const socialLinks = footer?.socialLinks?.length ? footer.socialLinks : settings?.socialLinks || [];
   const logo = imageUrl(footer?.logo || settings?.logo, 520);
   const description = footer?.description || settings?.description || "A home for ideas, perspectives and stories on people, places, culture, technology and everything in between.";
-  const email = settings?.contactEmail || footer?.contactEmail;
-  const location = footer?.location || settings?.location || settings?.address;
+  const email = settings?.contactEmail || footer?.contactEmail || "hello@urbanstories.in";
+  const location = footer?.location || settings?.location || settings?.address || "Mumbai, India";
+  const displayedSocialLinks = socialLinks.length ? socialLinks : [
+    { label: "X" }, { label: "Instagram" }, { label: "YouTube" }, { label: "LinkedIn" },
+  ];
   const bottomLinks = [
     { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Blog", href: "/blogs" },
   ];
@@ -88,7 +91,7 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
           </div>
         </div>
         <aside className="site-footer-note" style={exploreImage ? { backgroundImage: "linear-gradient(180deg,rgba(18,42,70,.5),rgba(8,26,48,.94)),url(" + exploreImage + ")" } : undefined}>
-          <span className="footer-note-mark" aria-hidden="true">▣</span>
+          <span className="footer-note-mark" aria-hidden="true">▤</span>
           <h3>Explore Stories</h3>
           <p>Discover ideas, people and places that move us.</p>
           <Link href="/blogs">Read Blogs <span aria-hidden="true">→</span></Link>
