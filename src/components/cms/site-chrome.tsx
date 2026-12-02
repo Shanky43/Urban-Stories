@@ -16,7 +16,7 @@ export function SiteHeader(props: { settings: any; navigation: any }) {
   void props;
   return <SiteHeaderNav />;
 }
-export function SiteFooter({ settings, footer }: { settings: any; footer: any }) {
+export function SiteFooter({ settings, footer, showContributorCta = true }: { settings: any; footer: any; showContributorCta?: boolean }) {
   const contributorImage = imageUrl(footer?.contributorCtaImage, 1800);
   const exploreImage = imageUrl(footer?.exploreCardImage, 900);
   const groups = (footer?.groups || []).map((group: any) => ({
@@ -46,7 +46,7 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
     { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Blog", href: "/blogs" },
   ];
   return <>
-    <section className="contributor-cta" aria-labelledby="contributor-cta-title"
+    {showContributorCta && <section className="contributor-cta" aria-labelledby="contributor-cta-title"
       style={contributorImage ? { backgroundImage: "linear-gradient(90deg,rgba(7,20,37,.96) 0%,rgba(7,20,37,.84) 40%,rgba(7,20,37,.12) 100%),url(" + contributorImage + ")" } : undefined}>
       <div className="blog-container contributor-cta-inner">
         <div className="contributor-cta-copy">
@@ -56,7 +56,7 @@ export function SiteFooter({ settings, footer }: { settings: any; footer: any })
           <Link href="/contributor/editor" className="contributor-cta-button">Become a Contributor <span aria-hidden="true">→</span></Link>
         </div>
       </div>
-    </section>
+    </section>}
     <footer className="site-footer">
       <div className="blog-container site-footer-main">
         <div className="site-footer-brand">
