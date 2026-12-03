@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const publicationProfile = defineType({
   name: "publicationProfile", title: "Publication profile", type: "object",
@@ -46,4 +46,101 @@ export const articleCustomCtaSection = defineType({
   name: "articleCustomCtaSection", title: "Custom call to action", type: "object",
   fields: [enabledField, defineField({ name: "eyebrow", title: "Eyebrow", type: "string" }), defineField({ name: "heading", title: "Heading", type: "string", validation: (Rule) => Rule.required() }), defineField({ name: "description", title: "Description", type: "text", rows: 3 }), defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }), defineField({ name: "buttonLabel", title: "Button label", type: "string", initialValue: "Learn more" }), defineField({ name: "buttonUrl", title: "Button URL", type: "url", validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }) }), defineField({ name: "style", title: "Layout", type: "string", options: { list: [{ title: "Centered", value: "centered" }, { title: "Image left", value: "imageLeft" }, { title: "Image right", value: "imageRight" }] }, initialValue: "centered" })],
   preview: { select: { title: "heading", media: "image" }, prepare: ({ title, media }) => ({ title: title || "Custom call to action", media }) },
+});
+
+export const articleRelatedImage = defineType({
+  name: "articleRelatedImage",
+  title: "Related Image",
+  type: "object",
+  fields: [
+    defineField({
+      name: "image",
+      title: "Image",
+      type: "image",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative Text",
+          type: "string",
+          validation: (Rule) => Rule.required(),
+        }),
+        defineField({
+          name: "caption",
+          title: "Caption",
+          type: "string",
+        }),
+      ],
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+      rows: 3,
+      description: "Optional additional context about the image.",
+    }),
+  ],
+  preview: {
+    select: {
+      title: "image.caption",
+      subtitle: "image.alt",
+      media: "image",
+    },
+    prepare: ({ title, subtitle, media }) => ({
+      title: title || subtitle || "Related Image",
+      subtitle: subtitle || "No alternative text",
+      media,
+    }),
+  },
+});
+
+export const articleRelatedImagesSection = defineType({
+  name: "articleRelatedImagesSection",
+  title: "Related Images",
+  type: "object",
+  fields: [
+    enabledField,
+    defineField({
+      name: "heading",
+      title: "Section heading",
+      type: "string",
+      initialValue: "Related Images",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "layout",
+      title: "Image layout",
+      type: "string",
+      options: {
+        list: [
+          { title: "Grid", value: "grid" },
+          { title: "Masonry", value: "masonry" },
+          { title: "Carousel", value: "carousel" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "grid",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "images",
+      title: "Images",
+      type: "array",
+      of: [defineArrayMember({ type: "articleRelatedImage" })],
+      validation: (Rule) => Rule.min(1),
+    }),
+  ],
+  preview: {
+    select: {
+      title: "heading",
+      enabled: "enabled",
+      images: "images",
+      layout: "layout",
+    },
+    prepare: ({ title, enabled, images, layout }) => ({
+      title: title || "Related Images",
+      subtitle: `${enabled ? "Enabled" : "Disabled"} · ${images?.length || 0} images · ${layout || "grid"}`,
+    }),
+  },
 });
