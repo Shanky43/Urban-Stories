@@ -10,6 +10,8 @@ type Section = {
   articles?: Array<{ _id: string; title: string; slug?: string; excerpt?: string; readingTime?: number; featuredImage?: { asset?: { url?: string }; alt?: string } }>;
   name?: string; role?: string; bio?: string; website?: string; ctaLabel?: string; photo?: { asset?: { url?: string } };
   eyebrow?: string; image?: { asset?: { url?: string } }; buttonLabel?: string; buttonUrl?: string; style?: string;
+  layout?: "grid" | "masonry" | "carousel";
+  images?: Array<{ _key: string; image?: { asset?: { url?: string } }; alt: string; caption?: string; description?: string }>;
 };
 
 export function ArticleSectionRenderer({ sections, articleSlug }: { sections?: Section[] | null; articleSlug: string }) {
@@ -30,6 +32,20 @@ export function ArticleSectionRenderer({ sections, articleSlug }: { sections?: S
               {story.featuredImage?.asset?.url && <Image src={story.featuredImage.asset.url} alt={story.featuredImage.alt || story.title} width={640} height={360} />}
               <div><h3>{story.title}</h3>{story.excerpt && <p>{story.excerpt}</p>}{story.readingTime ? <span>{story.readingTime} min read</span> : null}</div>
             </Link>)}</div>
+          </section>;
+        }
+        case "articleRelatedImagesSection": {
+          const images = (section.images || []).filter((item) => item.image?.asset?.url);
+          if (!images.length) return null;
+          return <section className={"article-dynamic-section article-related-images article-related-images-" + (section.layout || "grid")} key={section._key}>
+            {section.heading && <h2>{section.heading}</h2>}
+            <div className="article-related-images-list">
+              {images.map((item) => <figure key={item._key}>
+                <Image src={item.image!.asset!.url!} alt={item.alt || ""} width={1200} height={900} />
+                {item.caption && <figcaption>{item.caption}</figcaption>}
+                {item.description && <p>{item.description}</p>}
+              </figure>)}
+            </div>
           </section>;
         }
         case "articleAuthorProfileSection": return <section className="article-dynamic-section article-author-profile" key={section._key}>
