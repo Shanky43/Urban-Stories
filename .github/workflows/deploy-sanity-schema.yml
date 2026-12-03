@@ -1,0 +1,35 @@
+name: Deploy Sanity schema
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sanity-schema-development
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Urban Stories schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Deploy Sanity schema
+        run: npm run sanity:schema:deploy
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          NEXT_PUBLIC_SANITY_PROJECT_ID: mzzvg4lh
+          NEXT_PUBLIC_SANITY_DATASET: development
