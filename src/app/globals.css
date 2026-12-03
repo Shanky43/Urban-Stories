@@ -1446,3 +1446,16 @@ html[data-theme="light"] .latest-editorial-item{border-color:#e2e8f0}
 @media(max-width:420px){.site-footer-link-groups{grid-template-columns:1fr 1fr;gap:18px}.site-footer .site-footer-brand p{font-size:13px}}
 
 .site-footer .footer-social-placeholder{display:grid;place-items:center;width:42px;height:42px;border:1px solid #a3b4ca;border-radius:50%;color:#f4f7fc;font-size:18px;font-weight:700}
+
+/* Related images section within an article */
+.article-related-images .article-related-images-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.article-related-images figure{margin:0;min-width:0}
+.article-related-images figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.article-related-images figcaption{margin-top:9px;font-size:14px;font-weight:600;color:var(--foreground)}
+.article-related-images figure p{margin:5px 0 0;color:var(--muted-foreground);font-size:14px;line-height:1.6}
+.article-related-images-masonry .article-related-images-list{columns:2;display:block;column-gap:20px}
+.article-related-images-masonry figure{break-inside:avoid;margin:0 0 20px}
+.article-related-images-masonry figure img{aspect-ratio:auto}
+.article-related-images-carousel .article-related-images-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.article-related-images-carousel figure{flex:0 0 min(78%,520px);scroll-snap-align:start}
+@media(max-width:640px){.article-related-images .article-related-images-list{grid-template-columns:1fr}.article-related-images-masonry .article-related-images-list{columns:1}.article-related-images-carousel figure{flex-basis:88%}}
