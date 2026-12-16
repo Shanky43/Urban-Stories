@@ -144,3 +144,92 @@ export const articleRelatedImagesSection = defineType({
     }),
   },
 });
+
+export const articleResource = defineType({
+  name: "articleResource",
+  title: "Article Resource",
+  type: "object",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Resource title",
+      type: "string",
+      validation: (Rule) => Rule.required().max(120),
+    }),
+    defineField({
+      name: "url",
+      title: "Resource URL",
+      type: "url",
+      validation: (Rule) =>
+        Rule.required().uri({ scheme: ["http", "https"] }),
+    }),
+    defineField({
+      name: "resourceType",
+      title: "Resource type",
+      type: "string",
+      options: {
+        list: [
+          { title: "Official Document", value: "officialDocument" },
+          { title: "Website", value: "website" },
+          { title: "Further Reading", value: "furtherReading" },
+        ],
+        layout: "radio",
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+      rows: 3,
+      validation: (Rule) => Rule.max(300),
+    }),
+  ],
+  preview: {
+    select: { title: "title", subtitle: "resourceType" },
+    prepare: ({ title, subtitle }) => ({
+      title: title || "Untitled resource",
+      subtitle: subtitle
+        ? subtitle.replace(/([A-Z])/g, " $1")
+        : "Article Resource",
+    }),
+  },
+});
+
+export const articleRelatedResourcesSection = defineType({
+  name: "articleRelatedResourcesSection",
+  title: "Related Resources",
+  type: "object",
+  fields: [
+    enabledField,
+    defineField({
+      name: "heading",
+      title: "Section heading",
+      type: "string",
+      initialValue: "Related Resources",
+      validation: (Rule) => Rule.required().max(120),
+    }),
+    defineField({
+      name: "description",
+      title: "Introductory description",
+      type: "text",
+      rows: 3,
+      validation: (Rule) => Rule.max(300),
+    }),
+    defineField({
+      name: "resources",
+      title: "Resources",
+      type: "array",
+      of: [defineArrayMember({ type: "articleResource" })],
+      validation: (Rule) => Rule.min(1),
+    }),
+  ],
+  preview: {
+    select: { title: "heading", enabled: "enabled", resources: "resources" },
+    prepare: ({ title, enabled, resources }) => ({
+      title: title || "Related Resources",
+      subtitle: `${enabled ? "Enabled" : "Disabled"} · ${resources?.length || 0} resources`,
+    }),
+  },
+});
+
